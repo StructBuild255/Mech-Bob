@@ -1,0 +1,34 @@
+# /etc/mech/bob.conf — Mech-Bob Symbolic Autonomous Executive Sidecar (FHS v1.2)
+# Managed as a Debian conffile: local site settings survive apt upgrades.
+
+# Mutable SQLite WAL runtime cartridge & starter blueprint
+MECH_BOB_DB_PATH=/var/lib/mech/mech-bob/bob.db
+MECH_BOB_STARTER_CARTRIDGE=/usr/share/mech/cartridges/bob-base.sqlite
+
+# Read-only Mech-ABI v3 GVL backplane & dedicated EtherCAT NIC ("auto" reads /etc/mech/ethercat.conf)
+MECH_SHM_PATH=/dev/shm/mech_gvl
+MECH_ECAT_IFACE=auto
+
+# Local Single-Writer Mech-Studio HTTP Bridge (Least-Privilege Loopback BOB_EXEC Token)
+MECH_STUDIO_HOST=127.0.0.1
+MECH_STUDIO_PORT=12000
+MECH_WEBAPP_PORT=12001
+MECH_STUDIO_BOB_TOKEN_PATH=/var/lib/mech/mech-studio/.bob_api_token
+MECH_STUDIO_CREDS_PATH=/etc/mech/studio-admin.credentials
+
+# Local Dark-Mode B.O.B. Executive Console & JSON REST API
+MECH_BOB_BIND=0.0.0.0
+MECH_BOB_PORT=12002
+
+# Optional Aparoid / Mech-Voice :51998 AuxSend/AuxReturn Switchboard Endpoint
+# Set to "<switchboard-ipv4>:51998" on target hosts, or "none" to idle gracefully.
+MECH_VOICE_AUX_HOST=none
+
+# Offline-Safe Weather & Local LAN WeatherFlow Tempest UDP Listener
+# Default "NONE" guarantees zero WAN calls out of the box; set an ICAO code (e.g. KMSP) to poll NOAA every 600s.
+MECH_BOB_WEATHER_STATION=NONE
+MECH_BOB_TEMPEST_UDP_PORT=50222
+
+# Non-RT Housekeeping Core Affinity & Nice Priority
+MECH_BOB_CPU_CORE=0
+MECH_BOB_NICE=5
