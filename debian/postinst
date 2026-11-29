@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    if ! getent group mech >/dev/null 2>&1; then
+        addgroup --system mech >/dev/null 2>&1 || groupadd -r mech
+    fi
+    if ! getent passwd mech-bob >/dev/null 2>&1; then
+        adduser --system --ingroup mech --home /var/lib/mech/mech-bob \
+            --no-create-home --shell /usr/sbin/nologin mech-bob >/dev/null 2>&1 || \
+        useradd -r -g mech -d /var/lib/mech/mech-bob -s /usr/sbin/nologin mech-bob
+    fi
+    usermod -a -G mech mech-bob >/dev/null 2>&1 || true
+
+    install -d -m 0750 -o mech-bob -g mech /var/lib/mech/mech-bob
+
+    if [ ! -f /var/lib/mech/mech-bob/bob.db ] && [ -f /usr/share/mech/cartridges/bob-base.sqlite ]; then
+        cp /usr/share/mech/cartridges/bob-base.sqlite /var/lib/mech/mech-bob/bob.db
+        chown mech-bob:mech /var/lib/mech/mech-bob/bob.db
+        chmod 0640 /var/lib/mech/mech-bob/bob.db
+    fi
+
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        systemctl try-restart mech-bob.service >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

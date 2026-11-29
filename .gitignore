@@ -1,0 +1,31 @@
+# Mech-Bob Build & Runtime Artifacts (Strict Pillar 1 Git Hygiene)
+build/
+dist/
+.cache/
+vendor_cache/
+*.o
+*.a
+*.so
+*.so.*
+*.deb
+*.onnx
+*.onnx.json
+*.tar.gz
+*.tgz
+*.wav
+*.sqlite
+*.db
+*-wal
+*-shm
+bobd
+mech-bob
+piper
+bob-piper-worker
+deploy/fleet.local.env
+.env
+.local_api_token
+
+# Sanitization & build artifact guards
+*.bak
+*.env
+.bob_api_token

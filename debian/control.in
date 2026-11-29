@@ -1,0 +1,15 @@
+Package: mech-bob
+Version: @VERSION@
+Section: industrial
+Priority: optional
+Architecture: @ARCH@
+Maintainer: StructBuild255 <StructBuild255@users.noreply.github.com>
+Homepage: https://github.com/StructBuild255/Mech-Bob
+Depends: libc6 (>= 2.38), libstdc++6, libgcc-s1, libsqlite3-0, libopus0, libpocketsphinx3, libsphinxbase3t64, pocketsphinx-en-us, adduser
+Recommends: mech-studio, curl, ca-certificates
+Description: Mech-Bob Symbolic Autonomous Executive & Neural CVI Sidecar (FHS v1.2)
+ Compiled Dlang/C/SQLite Symbolic Autonomous Executive, ROBDD Formal Safety
+ Verifier, Flat-Array Behavior Tree Executive, SSE4.2 Goertzel + Spatial SPRT,
+ 3-Gear Computerized Voice Interaction (CVI), and Offline Piper Neural TTS
+ sidecar for Mech-Studio industrial controllers. Built strictly for Intel Atom
+ Goldmont SSE4.2 with zero runtime LLMs and zero Python dependencies.
