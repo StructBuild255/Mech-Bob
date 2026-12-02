@@ -1,0 +1,46 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    if ! getent group mech >/dev/null 2>&1; then
+        addgroup --system mech >/dev/null 2>&1 || groupadd -r mech
+    fi
+    if ! getent passwd mech-bob >/dev/null 2>&1; then
+        adduser --system --ingroup mech --home /var/lib/mech/mech-bob \
+            --no-create-home --shell /usr/sbin/nologin mech-bob >/dev/null 2>&1 || \
+        useradd -r -g mech -d /var/lib/mech/mech-bob -s /usr/sbin/nologin mech-bob
+    fi
+    usermod -a -G mech mech-bob >/dev/null 2>&1 || true
+
+    # Grant primary local desktop/tablet operator access to /run/mech-bob/auth.sock (0660 mech-bob:mech)
+    if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ] && getent passwd "${SUDO_USER}" >/dev/null 2>&1; then
+        usermod -a -G mech "${SUDO_USER}" >/dev/null 2>&1 || true
+    fi
+    PRIMARY_OP_USER="$(getent passwd 1000 | cut -d: -f1 || true)"
+    if [ -n "${PRIMARY_OP_USER}" ] && [ "${PRIMARY_OP_USER}" != "root" ]; then
+        usermod -a -G mech "${PRIMARY_OP_USER}" >/dev/null 2>&1 || true
+    fi
+
+    install -d -m 0750 -o mech-bob -g mech /var/lib/mech/mech-bob
+
+    if [ ! -f /var/lib/mech/mech-bob/bob.db ] && [ -f /usr/share/mech/cartridges/bob-base.sqlite ]; then
+        cp /usr/share/mech/cartridges/bob-base.sqlite /var/lib/mech/mech-bob/bob.db
+        chown mech-bob:mech /var/lib/mech/mech-bob/bob.db
+        chmod 0640 /var/lib/mech/mech-bob/bob.db
+    fi
+
+    if command -v gtk-update-icon-cache >/dev/null 2>&1 && [ -d /usr/share/icons/hicolor ]; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    fi
+    if command -v update-desktop-database >/dev/null 2>&1 && [ -d /usr/share/applications ]; then
+        update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+    fi
+
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        systemctl --global enable mech-bob-voice.service >/dev/null 2>&1 || true
+        systemctl try-restart mech-bob.service >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

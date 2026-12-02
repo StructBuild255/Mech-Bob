@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mech-Bob Panel Applet
+Comment=B.O.B. Magistrate Top-Bar Status Indicator & Quick Deck
+Exec=/usr/bin/mech-bob-gui --minimized
+Icon=mech-bob
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+Categories=Utility;System;

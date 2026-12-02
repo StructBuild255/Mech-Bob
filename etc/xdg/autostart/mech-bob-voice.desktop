@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mech-Bob PipeWire Voice Engine
+Comment=Siri-Style Hands-Free Wake Word, Earcon Chimes & Dual STT User Session Daemon
+Exec=/usr/bin/mech-bob-voice --daemon
+Icon=mech-bob
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+Categories=Utility;AudioVideo;System;

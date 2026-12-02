@@ -1,0 +1,17 @@
+Package: mech-bob
+Version: @VERSION@
+Section: industrial
+Priority: optional
+Architecture: @ARCH@
+Maintainer: StructBuild255 <StructBuild255@users.noreply.github.com>
+Homepage: https://github.com/StructBuild255/Mech-Bob
+Depends: libc6 (>= 2.38), libstdc++6, libgcc-s1, libsqlite3-0, libopus0, libpocketsphinx3, libsphinxbase3t64, pocketsphinx-en-us, adduser, libgtk-3-0 | libgtk-3-0t64, libcairo2
+Recommends: mech-studio, pipewire-bin | pulseaudio-utils, libayatana-appindicator3-1, gnome-shell-extension-appindicator, curl, ca-certificates
+Description: Mech-Bob Symbolic Autonomous Executive, Siri Voice & GTK3 Deck (FHS v1.2)
+ Compiled Dlang/C/SQLite Symbolic Autonomous Executive, Siri-Style PipeWire
+ User-Session Voice Engine (mech-bob-voice), Native GTK3/Cairo Station Command
+ Deck (mech-bob-gui) & Panel Status Applet, ROBDD Formal Safety Verifier,
+ Flat-Array Behavior Tree Executive, SSE4.2 Goertzel + Spatial SPRT, Dual STT
+ (Whisper + Dynamic PocketSphinx), and Offline Piper Neural TTS sidecar for
+ Mech-Studio industrial controllers. Built strictly for Intel Atom Goldmont
+ SSE4.2 with zero runtime LLMs, zero Electron, and zero Python.
