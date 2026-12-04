@@ -1,0 +1,27 @@
+[Unit]
+Description=Mech-Bob Optional AVX2 whisper.cpp Local Loopback Worker (127.0.0.1:12088)
+After=network.target
+Before=mech-bob.service
+ConditionPathExists=/var/lib/mech/mech-bob/whisper/run-whisper-aux.sh
+
+[Service]
+Type=simple
+User=mech-bob
+Group=mech
+WorkingDirectory=/var/lib/mech/mech-bob/whisper
+EnvironmentFile=-/etc/mech/bob.conf
+ExecStart=/var/lib/mech/mech-bob/whisper/run-whisper-aux.sh
+Nice=10
+IOSchedulingClass=best-effort
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mech/mech-bob
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mech-bob-whisper
+
+[Install]
+WantedBy=multi-user.target

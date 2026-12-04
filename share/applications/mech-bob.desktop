@@ -1,0 +1,26 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mech-Bob
+GenericName=Industrial Magistrate & Station Deck
+Comment=B.O.B. Deterministic Magistrate & Station Deck
+Exec=/usr/bin/mech-bob-gui
+Icon=mech-bob
+Terminal=false
+StartupNotify=true
+StartupWMClass=mech-bob
+Categories=Utility;System;
+Keywords=Mech;Studio;PLC;Magistrate;Bob;Deck;Voice;
+Actions=CommandDeck;ToggleMicMute;ExecuteOrder66;
+
+[Desktop Action CommandDeck]
+Name=Command Deck
+Exec=/usr/bin/mech-bob-gui --deck
+
+[Desktop Action ToggleMicMute]
+Name=Toggle Mic Mute
+Exec=/usr/bin/mech-bob-gui --toggle-mic
+
+[Desktop Action ExecuteOrder66]
+Name=Execute Order 66
+Exec=/usr/bin/mech-bob-gui --order-66

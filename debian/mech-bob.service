@@ -1,0 +1,31 @@
+[Unit]
+Description=Mech-Bob Symbolic Autonomous Executive & CVI Sidecar (FHS v1.2)
+After=network-online.target mech-studio.service
+Wants=network-online.target mech-studio.service
+ConditionFileNotEmpty=/etc/mech/bob.conf
+
+[Service]
+Type=simple
+User=mech-bob
+Group=mech
+WorkingDirectory=/usr/lib/mech/mech-bob
+EnvironmentFile=-/etc/mech/bob.conf
+ExecStart=/usr/lib/mech/mech-bob/bobd --config /etc/mech/bob.conf
+Nice=5
+IOSchedulingClass=best-effort
+CPUAffinity=0
+Restart=on-failure
+RestartSec=3
+LimitSTACK=524288
+RuntimeDirectory=mech-bob
+RuntimeDirectoryMode=0755
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mech/mech-bob
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mech-bob
+
+[Install]
+WantedBy=multi-user.target
